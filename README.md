@@ -19,4 +19,9 @@ Code, or just read it.
 - [macos-touchid-sudo](macos-touchid-sudo/) - Touch ID stops working for `sudo`
   and every other macOS authorization dialog while anything captures the screen,
   such as a DisplayLink dock. Includes `latouchid-pam`, a PAM module that restores
-  it by prompting through LocalAuthentication directly.
+  it by prompting through LocalAuthentication directly. Because the prompt is ours,
+  it also reports who is asking: the process behind the `sudo`, what it is running
+  inside, the terminal, the target user, and the full command. Worth having when an
+  agent runs `sudo` for you and you want to see what you are approving.
+
+  ![The Touch ID prompt, naming the requester and the command](macos-touchid-sudo/prompt.png)

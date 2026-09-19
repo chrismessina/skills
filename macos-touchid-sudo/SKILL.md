@@ -110,10 +110,17 @@ Root alone has no enrolled biometry, which is why the helper must run as the use
 Apple's `pam_tid` instead targets a uid through a private LocalAuthentication
 option (`1019`); dropping privileges avoids needing any private SPI.
 
-The prompt names the requester and the command. Inside sudo, `_NSGetArgv()` yields
-sudo's own argv, and `libproc` walks the ancestor chain past shells to whatever
-actually asked. Use `proc_pidpath()` basenames, not `proc_name()`, whose `p_comm`
-is truncated and can return nonsense like `2.1.278` for the Claude Code binary.
+The prompt names the requester and the command, which the stock password dialog
+never does. Inside sudo, `_NSGetArgv()` yields sudo's own argv, and `libproc`
+walks the ancestor chain past shells to whatever actually asked. Use
+`proc_pidpath()` basenames, not `proc_name()`, whose `p_comm` is truncated and can
+return nonsense like a version number for the Claude Code binary. Interpolated
+values have control characters stripped so nothing can forge extra lines, the
+command is wrapped at 44 columns since the sheet has no width control, and
+commands over 200 characters keep their head and tail around a ` ... ` so
+`rm -rf ... /important/path` still reads correctly at both ends.
+
+![The Touch ID prompt, naming the requester and the command](prompt.png)
 
 ### Build and install
 
